@@ -1,0 +1,162 @@
+body {
+  font-family: Verdana, Arial, sans-serif;
+  margin: 0;
+  background-color: #fff5e6;
+  color: black;
+}
+
+h2, h3 {
+  color: #800000;
+}
+
+header {
+  background-color: #800000;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 36px;
+}
+
+header p {
+  margin: 5px 0 15px 0;
+}
+
+#whoAmI {
+  margin-left: 10px;
+}
+
+/* every page is hidden, JavaScript shows one */
+section {
+  display: none;
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+button {
+  background-color: #800000;
+  color: white;
+  border: 1px solid black;
+  padding: 8px 12px;
+  margin: 3px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #cc3333;
+}
+
+nav button {
+  background-color: white;
+  color: #800000;
+}
+
+nav button:hover {
+  background-color: #ffcccc;
+}
+
+button.light {
+  background-color: #ffe0e0;
+  color: #800000;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px;
+  margin: 4px 0 12px 0;
+  border: 1px solid gray;
+}
+
+.error {
+  color: red;
+}
+
+.box {
+  background-color: white;
+  border: 2px solid #800000;
+  padding: 15px;
+  max-width: 500px;
+  margin-bottom: 15px;
+}
+
+.loginBoxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.filters div {
+  flex: 1;
+  min-width: 180px;
+}
+
+#artisanList, #favoriteList, .products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.card {
+  background-color: white;
+  border: 2px solid #800000;
+  width: 225px;
+  padding: 10px;
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  margin-bottom: 15px;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 6px;
+  text-align: left;
+}
+
+th {
+  background-color: #800000;
+  color: white;
+}
+
+footer {
+  background-color: #800000;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+
+footer a {
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .card {
+    width: 100%;
+  }
+}

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LADS - Local Artisan Discovery System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>LADS</h1>
+    <p>Local Artisan Discovery System</p>
+    <nav>
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('discover')">Discover</button>
+      <button id="navFavorites" onclick="showPage('favorites')">Favorites</button>
+      <button id="navDashboard" onclick="showPage('dashboard')">My Dashboard</button>
+      <button id="navAdmin" onclick="showPage('admin')">Admin Panel</button>
+      <button id="navLogin" onclick="showPage('login')">Login</button>
+      <button id="navLogout" onclick="logout()">Logout</button>
+      <span id="whoAmI"></span>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section id="page-home">
+      <h2>Find local artisans</h2>
+      <p>LADS helps you find artisans near you. Look at their work, save your favorites and send them a message.</p>
+      <button onclick="browse('All')">Start exploring</button>
+
+      <h3>Browse by category</h3>
+      <button onclick="browse('Pottery')">Pottery</button>
+      <button onclick="browse('Woodwork')">Woodwork</button>
+      <button onclick="browse('Textiles')">Textiles</button>
+      <button onclick="browse('Jewellery')">Jewellery</button>
+      <button onclick="browse('Painting')">Painting</button>
+      <button onclick="browse('Metalwork')">Metalwork</button>
+    </section>
+
+    <!-- DISCOVER -->
+    <section id="page-discover">
+      <h2>Discover Artisans</h2>
+      <div class="filters">
+        <div>
+          <label for="search">Search</label>
+          <input type="text" id="search" placeholder="Name, craft, skill or product" oninput="showArtisans()">
+        </div>
+        <div>
+          <label for="category">Category</label>
+          <select id="category" onchange="showArtisans()">
+            <option value="All">All categories</option>
+            <option value="Pottery">Pottery</option>
+            <option value="Woodwork">Woodwork</option>
+            <option value="Textiles">Textiles</option>
+            <option value="Jewellery">Jewellery</option>
+            <option value="Painting">Painting</option>
+            <option value="Metalwork">Metalwork</option>
+          </select>
+        </div>
+        <div>
+          <label for="location">Location</label>
+          <select id="location" onchange="showArtisans()"></select>
+        </div>
+      </div>
+      <p id="count"></p>
+      <div id="artisanList"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="page-profile">
+      <div id="profileBox"></div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section id="page-favorites">
+      <h2>My Favorites</h2>
+      <div id="favoriteList"></div>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="page-login">
+      <h2>Login</h2>
+      <p id="loginMessage" class="error"></p>
+
+      <div class="loginBoxes">
+        <div class="box">
+          <h3>User Login</h3>
+          <form onsubmit="return loginUser()">
+            <label for="userLoginId">Email</label>
+            <input type="text" id="userLoginId" required>
+            <label for="userLoginPass">Password</label>
+            <input type="password" id="userLoginPass" required>
+            <button type="submit">Login as user</button>
+          </form>
+          <p id="userLoginMessage" class="error"></p>
+          <p>New user? <button type="button" class="light" onclick="showPage('register-user')">Create account</button></p>
+        </div>
+
+        <div class="box">
+          <h3>Artisan Login</h3>
+          <form onsubmit="return loginArtisan()">
+            <label for="artLoginEmail">Email</label>
+            <input type="email" id="artLoginEmail" required>
+            <label for="artLoginPass">Password</label>
+            <input type="password" id="artLoginPass" required>
+            <button type="submit">Login as artisan</button>
+          </form>
+          <p id="artLoginMessage" class="error"></p>
+          <p>Want to be listed? <button type="button" class="light" onclick="showPage('register-artisan')">Apply as artisan</button></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER USER -->
+    <section id="page-register-user">
+      <h2>Create User Account</h2>
+      <form id="userForm" class="box" onsubmit="return registerUser()">
+        <label for="userName">Full name</label>
+        <input type="text" id="userName" minlength="2" required>
+        <label for="userEmail">Email</label>
+        <input type="email" id="userEmail" required>
+        <label for="userPass">Password (minimum 6 characters)</label>
+        <input type="password" id="userPass" minlength="6" required>
+        <button type="submit">Register</button>
+      </form>
+      <p id="userRegMessage" class="error"></p>
+    </section>
+
+    <!-- REGISTER ARTISAN -->
+    <section id="page-register-artisan">
+      <h2>Apply as Artisan</h2>
+      <p>The admin will check your application. After it is accepted you will appear in Discover.</p>
+      <form id="artForm" class="box" onsubmit="return registerArtisan()">
+        <label for="artName">Full name</label>
+        <input type="text" id="artName" minlength="2" required>
+        <label for="artEmail">Email</label>
+        <input type="email" id="artEmail" required>
+        <label for="artPass">Password (minimum 6 characters)</label>
+        <input type="password" id="artPass" minlength="6" required>
+        <label for="artCraft">Category</label>
+        <select id="artCraft" required>
+          <option value="">Choose category</option>
+          <option value="Pottery">Pottery</option>
+          <option value="Woodwork">Woodwork</option>
+          <option value="Textiles">Textiles</option>
+          <option value="Jewellery">Jewellery</option>
+          <option value="Painting">Painting</option>
+          <option value="Metalwork">Metalwork</option>
+        </select>
+        <label for="artLocation">Location</label>
+        <input type="text" id="artLocation" required>
+        <label for="artPhone">Phone (10 digits)</label>
+        <input type="text" id="artPhone" pattern="[0-9]{10}" title="Enter 10 digits" required>
+        <label for="artBio">Short bio</label>
+        <textarea id="artBio" rows="3" minlength="15" required></textarea>
+        <label for="artSkills">Skills (separated by commas)</label>
+        <input type="text" id="artSkills" required>
+
+        <h3>Your 3 products</h3>
+        <input type="text" id="prodName0" placeholder="Product 1 name" required>
+        <input type="number" id="prodPrice0" placeholder="Product 1 price" min="1" required>
+        <input type="text" id="prodName1" placeholder="Product 2 name" required>
+        <input type="number" id="prodPrice1" placeholder="Product 2 price" min="1" required>
+        <input type="text" id="prodName2" placeholder="Product 3 name" required>
+        <input type="number" id="prodPrice2" placeholder="Product 3 price" min="1" required>
+
+        <button type="submit">Submit application</button>
+      </form>
+      <p id="artRegMessage" class="error"></p>
+    </section>
+
+    <!-- ARTISAN DASHBOARD -->
+    <section id="page-dashboard">
+      <div id="dashboardBox"></div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="page-admin">
+      <div id="adminBox"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>LADS - Local Artisan Discovery System. Photos from <a href="https://www.pexels.com">Pexels</a>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
